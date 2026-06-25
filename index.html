@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 2 Months! ❤️</title>
+    <!-- Romantic, elegant typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght=0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fbc5d8 0%, #fbe3e6 50%, #e1e9ff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #3a3a3a;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(214, 51, 132, 0.08);
+            max-width: 460px;
+            width: 100%;
+            min-height: 440px;
+            max-height: 90vh;
+            overflow-y: auto;
+            
+            display: flex;
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center;
+            gap: 20px;
+        }
+
+        .active-slide {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            width: 100%;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 500;
+            line-height: 1.5;
+            color: #2b2b2b;
+            letter-spacing: -0.01em;
+            margin: auto 0;
+        }
+
+        .letter-text {
+            font-size: 1.25rem !important; 
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        h1 span {
+            color: #d63384;
+            font-weight: 600;
+        }
+
+        .letter-tag {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #ff4d6d;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .date-box {
+            margin: 5px 0;
+            padding: 12px;
+            border-left: 3px solid #ff4d6d;
+            text-align: left;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 0 12px 12px 0;
+        }
+
+        .date-box h2 {
+            font-size: 1.4rem;
+            color: #d63384;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .date-box p {
+            font-size: 0.95rem;
+            color: #6c757d;
+        }
+
+        .timer-headline {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #ff4d6d;
+            font-weight: 600;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        .timer-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .timer-block {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 10px 2px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .timer-amount {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #d63384;
+            display: block;
+        }
+
+        .timer-unit {
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            color: #7d858c;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            width: 100%;
+            margin-top: auto; 
+            padding-top: 15px;
+        }
+
+        button {
+            font-family: 'Inter', sans-serif;
+            padding: 14px 35px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-yes, .btn-next {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 6px 20px rgba(255, 77, 109, 0.25);
+        }
+
+        .btn-yes:hover, .btn-next:hover {
+            background-color: #ff758f;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.35);
+        }
+
+        .btn-no {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-no:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1: The Question -->
+    <div id="slide1" class="container active-slide">
+        <div class="content-wrapper">
+            <h1>Do you love me? 🫶✨❤️</h1>
+        </div>
+        <div class="btn-group">
+            <button class="btn-yes" onclick="goToSlide('slide-yes-start')">YES</button>
+            <button class="btn-no" onclick="goToSlide('slide-no')">NO</button>
+        </div>
+    </div>
+
+    <!-- PAGE 1 (IF NO) - Crying emojis stay here! -->
+    <div id="slide-no" class="container hidden">
+        <div class="content-wrapper">
+            <h1>awh why baby im gonna cry 😭🥺💔🤧</h1>
+        </div>
+        <div class="btn-group">
+            <button class="btn-yes" onclick="goToSlide('slide1')">Let me try again ❤️</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2 (IF YES) -->
+    <div id="slide-yes-start" class="container hidden">
+        <div class="content-wrapper">
+            <h1>HAPPY <span>2 month</span> anniversary baby. 🥰🎉❤️</h1>
+        </div>
+        <div class="btn-group">
+            <button class="btn-next" onclick="goToSlide('slide3')">Next 👉</button>
+        </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div id="slide3" class="container hidden">
+        <div class="content-wrapper">
+            <h1>Hi my babyyy, i cant beleive its been <span>2 months</span> that we've been together babyy (3 months since we started talking) 🥹💞</h1>
+        </div>
+        <div class="btn-group">
+            <button class="btn-next" onclick="goToSlide('slide4')">Next 👉</button>
+        </div>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div id="slide4" class="container hidden">
+        <div class="content-wrapper">
+            <h1>i wanna be with you <span>forever</span> baby, and thats my only goal in life. every day that im together with you im super happy cuz it just means we are one day closer to our <span>marriage</span> my love 💍💒❤️</h1>
+        </div>
+        <div class="btn-group">
+            <button class="btn-next" onclick="goToSlide('slide5')">Next 👉</button>
+        </div>
+    </div>
+
+    <!-- PAGE 5 -->
+    <div id="slide5" class="container hidden">
+        <div class="content-wrapper">
+            <h1>I still remember the first night we talked and the days where we used to fight on whos gonna take who to the <span>ed sheeran concert</span> and how you would make me <span>home cooked meals</span> and we would go shopping afterwards my love, i remember it all 🥹🎵🍳🛍️</h1>
+        </div>
+        <div class="btn-group">
+            <button class="btn-next" onclick="goToSlide('slide6')">Next 👉</button>
+        </div>
+    </div>
+
+    <!-- PAGE 6 -->
+    <div id="slide6" class="container hidden">
+        <div class="content-wrapper">
+            <h1>I love you baby and i just want <span>forever</span> with you. I genuinely love you so so much my babyyy i wont leave you even if its the world against us baby i promiseeeee 🌍🔒💖🔥</h1>
+        </div>
+        <div class="btn-group">
+            <button class="btn-next" onclick="goToSlide('slide7')">Next 👉</button>
+        </div>
+    </div>
+
+    <!-- PAGE 7 -->
+    <div id="slide7" class="container hidden">
+        <div class="content-wrapper">
+            <h1>HAPPPY <span>2 MONTHS</span> ANNIVERSARY MY LOVEEEE ♾️💖🔒💘✨</h1>
+        </div>
+        <div class="btn-group">
+            <button class="btn-next" onclick="goToSlide('slide8')">Read something special 💌</button>
+        </div>
+    </div>
+
+    <!-- PAGE 8: Love Letter Part 1 -->
+    <div id="slide8" class="container hidden">
+        <div class="content-wrapper">
+            <div class="letter-tag">The very first love letter I wrote for you 🥹❤️</div>
+            <h1 class="letter-text">"Baby ik your asleep but i RLLY RLLY MISSS U BABYYY and i just wanted u to know that u make me feel like the luckiest and happiest boy in the world baby and every day u make the days better just by texting with me baby"</h1>
+        </div>
+        <div class="btn-group">
+            <button class="btn-next" onclick="goToSlide('slide9')">Next 👉</button>
+        </div>
+    </div>
+
+    <!-- PAGE 9: Love Letter Part 2 -->
+    <div id="slide9" class="container hidden">
+        <div class="content-wrapper">
+            <div class="letter-tag">The first letter (Part 2) 💖</div>
+            <h1 class="letter-text">"i can’t wait to call you and play games and hang out with you baby i truly truly love every part of you and appreciate you so so much baby and DONT EVEN THINK FOR A SECOND that i can do better cuz you are the most PERFECT AND PRETTY AND GORGEOUS GIRL ive seen baby"</h1>
+        </div>
+        <div class="btn-group">
+            <button class="btn-next" onclick="goToSlide('slide10')">Next 👉</button>
+        </div>
+    </div>
+
+    <!-- PAGE 10: Love Letter Part 3 -->
+    <div id="slide10" class="container hidden">
+        <div class="content-wrapper">
+            <div class="letter-tag">The first letter (Part 3) ✨</div>
+            <h1 class="letter-text">"and u really have the kindest soul ever like OMGGG i love you so so so so muchhh baby sometimes i just wanna teleport to you and hug you and tell you how much i love you baby but that’s not possible"</h1>
+        </div>
+        <div class="btn-group">
+            <button class="btn-next" onclick="goToSlide('slide11')">Next 👉</button>
+        </div>
+    </div>
+
+    <!-- PAGE 11: Love Letter Part 4 -->
+    <div id="slide11" class="container hidden">
+        <div class="content-wrapper">
+            <div class="letter-tag">The first letter (Part 4) 🔒</div>
+            <h1 class="letter-text">"and i promise i will keep treating you well forever cuz my baby you deserve EVERYTHING AND BEYOND baby i’ve never felt this happy or loved by anyone and u don’t have to worry about me leaving cuz IM NOT GOING ANYWHERE baby"</h1>
+        </div>
+        <div class="btn-group">
+            <button class="btn-next" onclick="goToSlide('slide12')">Next 👉</button>
+        </div>
+    </div>
+
+    <!-- PAGE 12: Love Letter Part 5 -->
+    <div id="slide12" class="container hidden">
+        <div class="content-wrapper">
+            <div class="letter-tag">The first letter (Part 5) 💒</div>
+            <h1 class="letter-text">"i will be loyal to you and you only baby i promise you that i love you so so so so muchhhh baby i rlly rlly can see us getting married and traveling the world and having kids together and being the best parents ever baby"</h1>
+        </div>
+        <div class="btn-group">
+            <button class="btn-next" onclick="goToSlide('slide14')">Next 👉</button>
+        </div>
+    </div>
+
+    <!-- PAGE 13: Love Letter Part 6 -->
+    <div id="slide14" class="container hidden">
+        <div class="content-wrapper">
+            <div class="letter-tag">The first letter (Part 6) 💘</div>
+            <h1 class="letter-text">"we will last forvevr and ever and ever ml i only want YOU and only YOU ml and if u want me to block or stop talking to anyone I WILL DO IT WITHOUT THINKING TWICE BABY cuz i don’t even want you to doubt that there is someone else in my life baby"</h1>
+        </div>
+        <div class="btn-group">
+            <button class="btn-next" onclick="goToSlide('slide13')">Next 👉</button>
+        </div>
+    </div>
+
+    <!-- PAGE 14: Love Letter Part 7 -->
+    <div id="slide13" class="container hidden">
+        <div class="content-wrapper">
+            <div class="letter-tag">The first letter (Final Part) 🥰</div>
+            <h1 class="letter-text">"i truly truly care about you and love u so so much baby sometimes i wonder what i did do even have such a perfect girl like you baby i just know that i am the luckiest boy ever baby i just wanted to tell u that before i went to sleep mwah mwah baby i love u"</h1>
+        </div>
+        <div class="btn-group">
+            <button class="btn-next" onclick="goToSlide('slide15')">Our Timeline 🗓️</button>
+        </div>
+    </div>
+
+    <!-- PAGE 15: The Special Dates & Exact Rolling Counter -->
+    <div id="slide15" class="container hidden">
+        <div class="content-wrapper">
+            <div class="letter-tag">Where it all began ✨</div>
+            <div style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 5px;">
+                <div class="date-box">
+                    <h2>26 March 🗓️</h2>
+                    <p>The unforgettable day we started talking...</p>
+                </div>
+                <div class="date-box">
+                    <h2>26 April 💍</h2>
+                    <p>The happiest day it became official...</p>
+                </div>
+            </div>
+
+            <div class="timer-headline">Time spent loving you:</div>
+            <div class="timer-container">
+                <div class="timer-block"><span class="timer-amount" id="months">-</span><span class="timer-unit">Months</span></div>
+                <div class="timer-block"><span class="timer-amount" id="days">-</span><span class="timer-unit">Days</span></div>
+                <div class="timer-block"><span class="timer-amount" id="hours">-</span><span class="timer-unit">Hours</span></div>
+                <div class="timer-block"><span class="timer-amount" id="minutes">-</span><span class="timer-unit">Mins</span></div>
+                <div class="timer-block"><span class="timer-amount" id="seconds">-</span><span class="timer-unit">Secs</span></div>
+            </div>
+
+            <h1 style="font-size: 1.2rem; margin-top: 10px;">I love you forever baby. Happy 2 Months! ♾️❤️</h1>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const containers = document.querySelectorAll('.container');
+            containers.forEach(container => {
+                if(container.id !== 'slide1') {
+                    container.classList.add('hidden');
+                }
+            });
+            updateExactLoveTimer();
+            setInterval(updateExactLoveTimer, 1000);
+        });
+
+        function goToSlide(slideId) {
+            const containers = document.querySelectorAll('.container');
+            containers.forEach(container => {
+                container.classList.add('hidden');
+                container.classList.remove('active-slide');
+            });
+            
+            const target = document.getElementById(slideId);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.add('active-slide');
+                target.scrollTop = 0; 
+            }
+        }
+
+        function updateExactLoveTimer() {
+            const startDate = new Date("April 26, 2026 00:00:00");
+            const now = new Date();
+            
+            if (now < startDate) return;
+
+            let years = now.getFullYear() - startDate.getFullYear();
+            let months = now.getMonth() - startDate.getMonth();
+            let days = now.getDate() - startDate.getDate();
+            
+            let totalMonths = years * 12 + months;
+            
+            if (days < 0) {
+                totalMonths--;
+                const copyStart = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += copyStart.getDate();
+            }
+
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+
+            document.getElementById("months").textContent = totalMonths;
+            document.getElementById("days").textContent = days;
+            document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+            document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+        }
+    </script>
+</body>
+</html>
